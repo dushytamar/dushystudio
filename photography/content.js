@@ -1,39 +1,35 @@
-/* ============================================================
-   כל מה שמשנים באתר נמצא בקובץ הזה.
-   ============================================================ */
+/* כל מה שמשנים באתר נמצא בקובץ הזה. */
 window.SITE = {
-  // מספר וואטסאפ בפורמט בינלאומי, ספרות בלבד. לדוגמה: "972501234567"
-  // כל עוד השדה ריק, הטופס מעתיק את ההודעה ופותח שיחה באינסטגרם.
-  whatsapp: "",
+  whatsapp: "972544223743",
   instagram: "dushyphotography",
-  etsy: "https://www.etsy.com/shop/DushyStudio",
 
-  categories: [
-    { id: "people", name: "זוגות ואנשים" },
-    { id: "stay",   name: "צימרים ומלונות" },
-    { id: "biz",    name: "תוכן לעסקים" }
+  // שתי הדלתות בכניסה. cover = תמונת הדלת
+  doors: [
+    { id: "women", name: "נשים ואמניות", cover: "photos/jewel-mirror.jpg", focus: "14% 32%" },
+    { id: "stay",  name: "מלונות ואירוח", cover: "photos/stay-pool.jpg",   focus: "50% 48%" }
   ],
 
-  // התמונות: שמים קובץ בתיקייה photos ומחליפים כאן את השם.
-  // tall: true = תמונה לאורך.  strip: true = מופיעה גם בסרט הפילם שבראש העמוד.
-  photos: [
-    { src: "photos/beach.svg",    cat: "people", alt: "זוג על החוף בשקיעה", strip: true },
-    { src: "photos/hug.svg",      cat: "people", alt: "זוג מחובק מתחת לירח", tall: true },
-    { src: "photos/cabin.svg",    cat: "stay",   alt: "צימר עץ עם ג'קוזי מול ההרים", strip: true },
-    { src: "photos/cafe.svg",     cat: "biz",    alt: "כוס קפה על דלפק בית קפה", tall: true },
-    { src: "photos/pool.svg",     cat: "stay",   alt: "בריכה ומיטת שיזוף ממבט על", tall: true },
-    { src: "photos/room.svg",     cat: "stay",   alt: "חדר שינה עם חלון לנוף" },
-    { src: "photos/field.svg",    cat: "people", alt: "הליכה בשדה פרחים", strip: true },
-    { src: "photos/pilates.svg",  cat: "biz",    alt: "סטודיו לפילאטיס" },
-    { src: "photos/ceramics.svg", cat: "biz",    alt: "כלי קרמיקה על מדף", strip: true }
-  ],
-
-  // הפריסטים למכירה. כשיש קישור לרכישה שמים אותו ב-buy, וכפתור הקנייה מופיע לבד.
-  // film = הצבעים שהכרטיס מדגים: noon / sunset / sea / bw
-  presets: [
-    { film: "noon",   name: "צהריים",   text: "חם, רווי וחד. לאור יום חזק.", price: "", buy: "" },
-    { film: "sunset", name: "שקיעה",    text: "כתום וורוד רך. לשעת זהב.",    price: "", buy: "" },
-    { film: "sea",    name: "ים",       text: "טורקיז נקי וצללים קרירים.",   price: "", buy: "" },
-    { film: "bw",     name: "שחור לבן", text: "ניגודיות גבוהה, בלי צבע.",    price: "", buy: "" }
+  // אלבום לכל יום צילום. התמונה הראשונה היא תמונת השער.
+  // id באנגלית בלי רווחים (הוא הכתובת של האלבום), door = לאיזו דלת הוא שייך.
+  albums: [
+    { id: "jewelry", door: "women", name: "יום צילום תכשיטים", photos: [
+      ["photos/jewel-hands.jpg", "אישה בשמלה לבנה ושרשראות זהב, ידיים ליד הפנים"],
+      ["photos/jewel-mirror.jpg", "השתקפות במראה עם מסגרת עץ"],
+      ["photos/jewel-portrait.jpg", "פורטרט קרוב עם שרשראות על רקע דשא"],
+      ["photos/jewel-hair.jpg", "מאחורי הקלעים: סידור שיער לפני הצילום"]] },
+    { id: "vineyard", door: "women", name: "בין הכרמים", photos: [
+      ["photos/nature-vines.jpg", "אישה עם צמה מול שורות של כרם"],
+      ["photos/nature-smile.jpg", "חיוך בשמש בין קנים"],
+      ["photos/nature-tree.jpg", "ישיבה על גזע עץ באור וצל"]] },
+    { id: "pilates", door: "women", name: "סטודיו פילאטיס", photos: [
+      ["photos/pilates-arms.jpg", "מתיחת ידיים מעל הראש מול וילון לבן"],
+      ["photos/pilates-bridge.jpg", "שורת מתאמנות על מיטות פילאטיס"],
+      ["photos/pilates-lunge.jpg", "תרגיל על מכשיר בסטודיו"]] },
+    { id: "zimmer", door: "stay", name: "צימר עם בריכה ונוף", photos: [
+      ["photos/stay-pool.jpg", "שולחן עם קומקום ותפוזים מול בריכה ונוף למים"],
+      ["photos/stay-garden.jpg", "כיסא ושולחן תכולים בגינה"],
+      ["photos/stay-sofa.jpg", "ספה בצבע טורקיז ושטיח עגול"],
+      ["photos/stay-kitchen.jpg", "מטבחון עם ארון כחול ויציאה לגינה"],
+      ["photos/stay-shelf.jpg", "מדף עם קומקום ומטחנת קפה ישנה"]] }
   ]
 };
