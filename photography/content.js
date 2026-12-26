@@ -40,5 +40,44 @@ window.SITE = {
       ["photos/thai-fountain.mp4", "פסלים לבנים לאורך בריכת מים", "White statues along a water feature"],
       ["photos/thai-beach.mp4", "חוף ים עם סירה וגבעות", "Beach with a boat and hills"],
       ["photos/thai-sunset.mp4", "שקיעה על החוף", "Sunset on the beach"]] }
-  ]
+  ],
+
+  // עמוד "עליי". photo = תמונה שלך, למשל "photos/me.jpg". כשהוא ריק מופיע המשפט בתוך הקשת.
+  about: {
+    photo: "",
+    title: { he: "היי, אני תמר דושי", en: "Hi, I'm Tamar Dushy" },
+    text: {
+      he: ["אני צלמת ונוודית דיגיטלית, אז אפשר לפגוש אותי כמעט בכל מקום. התחלתי לצלם בתיכון, לפני כעשר שנים.",
+           "אני אוהבת לצלם מלונות ומקומות בעולם, ולהעביר אותם מנקודת המבט שלי, עם מה שהרגשתי כשהייתי שם.",
+           "ואני אוהבת לצלם נשים שרוצות לראות את עצמן בצד הכי טוב שלהן, כאילו הן עם חברה ולא בסט צילומים. שתרגישי שישבנו לקפה, ותעשי רק מה שאת אוהבת."],
+      en: ["I'm a photographer and a digital nomad, so you can meet me almost anywhere. I started taking photos in high school, about ten years ago.",
+           "I love photographing hotels and places around the world, and showing them from my point of view, with what I felt when I was there.",
+           "And I love photographing women who want to see themselves at their best, as if they were with a friend and not on a set. It should feel like we sat down for coffee, and you only do what you enjoy."]
+    },
+    quote: { he: "מתביישת? אל תדאגי. חמש דקות של צחוקים וזה עובר.", en: "Feeling shy? Don't worry. Five minutes of laughing and it's gone." },
+
+    // איפה אני. כל שורה נעלמת לבד אחרי התאריך שב-until.
+    where: [
+      { until: "2027-02-10", he: "וייטנאם, עד 10 בפברואר", en: "Vietnam, until February 10" },
+      { until: "2027-03-27", he: "ישראל, מאמצע פברואר עד סוף מרץ", en: "Israel, mid-February to late March" }
+    ],
+    invite: { he: "רוצים אותי במקום אחר? כתבו לי ונבדוק.", en: "Want me somewhere else? Write to me and we'll see." },
+
+    // איך זה עובד, לכל דלת
+    how: [
+      { door: "women", rows: [
+        { he: ["הצילום", "כל יום צילום מותאם לך אישית, כולל האורך שלו."], en: ["The shoot", "Every shoot day is tailored to you, including how long it takes."] },
+        { he: ["התמונות", "קובעות יחד כמה תמונות תקבלי, לפי הרצון והתקציב."], en: ["The photos", "We decide together how many you get, based on what you want and your budget."] },
+        { he: ["מתי זה מוכן", "תוך שבוע לכל היותר, ואני משתדלת מהר יותר."], en: ["Delivery", "Within a week at most, and I try to be faster."] },
+        { he: ["לוקיישן", "יש לי כמה מקומות ואשמח לעזור לחפש. בחו\"ל האפשרויות מוגבלות יותר."], en: ["Location", "I know a few places and I'm happy to help look. Outside Israel my options are more limited."] },
+        { he: ["בגדים וסטיילינג", "לא כלולים. באים עם מה שאוהבים ללבוש."], en: ["Clothes and styling", "Not included. Come in what you love to wear."] },
+        { he: ["מחיר", "החל מ־500 ₪"], en: ["Price", "From $150"], big: true } ] },
+      { door: "stay", rows: [
+        { he: ["הצילום", "יום צילום שמותאם למקום ולמה שחשוב לכם להראות."], en: ["The shoot", "A shoot day tailored to your place and to what you want to show."] },
+        { he: ["אירוח", "אני מתארחת במקום, כדי לצלם גם בערב ואת כל החוויה."], en: ["The stay", "I stay with you, so I can also shoot in the evening and capture the whole experience."] },
+        { he: ["סרטונים", "עד 3 סרטוני אווירה ליום צילום, מצולמים בטלפון."], en: ["Videos", "Up to 3 mood videos per shoot day, filmed on a phone."] },
+        { he: ["מתי זה מוכן", "תוך שבוע לכל היותר, ואני משתדלת מהר יותר."], en: ["Delivery", "Within a week at most, and I try to be faster."] },
+        { he: ["מחיר", "הצעה אישית לכל מקום"], en: ["Price", "A personal quote for each place"], big: true } ] }
+    ]
+  }
 };

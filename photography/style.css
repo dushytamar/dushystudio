@@ -13,7 +13,7 @@ header,footer,.page,#booking{padding-inline:max(4vw,18px)}
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
 .logo{font-size:46px;text-decoration:none}
 nav,#links{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px)}
-nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none;text-underline-offset:6px;text-decoration-thickness:2px}
+nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none;text-underline-offset:6px;text-decoration-thickness:2px}
 nav a:hover,nav [aria-current]{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--deep);color:var(--pale);border:0;border-radius:99px;padding:8px 22px;min-height:46px;font-weight:500;text-decoration:none}
 nav .btn:hover,.btn:hover{background:#4a2c58;text-decoration:none}
@@ -60,6 +60,26 @@ main{flex:1;display:flex;flex-direction:column}
 .end{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;justify-content:space-between;padding:22px max(4vw,18px) 0}
 .end .btn{background:var(--lilac);color:var(--ink)}.end .btn:hover{background:#fff}
 
+/* עליי */
+.me{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,6vw,90px);align-items:end;padding:clamp(18px,3vw,44px) max(4vw,18px) 0}
+.me>div:first-child{padding-bottom:clamp(32px,5vw,72px)}
+.me p{margin-top:16px;font-size:18px;max-width:54ch}
+.me h2{font-size:clamp(34px,3.4vw,48px);margin-top:36px}
+.me .where{font-weight:500;margin-top:8px}.me .where+p:not(.where){margin-top:8px}
+.arch{align-self:stretch;min-height:clamp(420px,46vw,640px);border-radius:50vw 50vw 0 0;overflow:hidden;background:var(--deep);color:var(--pale);display:flex;align-items:center;justify-content:center;text-align:center;position:relative}
+.arch p,.me .say{font:700 clamp(40px,4.6vw,72px)/.95 Karantina,Impact,sans-serif;margin:0;text-wrap:balance}
+.arch p{padding:12% 10% 0;max-width:9em}.me .say{font-size:clamp(34px,3.4vw,48px);margin-top:26px}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.how{background:var(--pale);padding:clamp(36px,5vw,72px) max(4vw,18px) clamp(48px,6vw,90px)}
+.how h2{font-size:clamp(48px,6vw,84px)}
+.how>div{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,90px);margin-top:28px}
+.how article{display:flex;flex-direction:column;align-items:start}
+.how h3{font:700 clamp(36px,3.6vw,52px)/.95 Karantina,Impact,sans-serif;margin:0 0 10px}
+.how dl{margin:0 0 26px;width:100%;flex:1}
+.how dl div{display:grid;grid-template-columns:8.5em 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid #2d18363d}
+.how dt{font-weight:500}.how dd{margin:0}
+.how .big{align-items:center}.how .big dd{font:700 34px/1 Karantina,Impact,sans-serif}
+
 /* מסך מלא */
 #full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1b0e21;color:var(--pale)}
 #full[open]{display:flex;flex-direction:column}
@@ -90,8 +110,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;text-underline-o
 
 @media(max-width:760px){
   .albums{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 22px}.solo{grid-template-columns:minmax(0,320px)}
+  .me,.how>div{grid-template-columns:minmax(0,1fr)}.arch{min-height:min(115vw,560px);width:100%;max-width:440px;justify-self:center}
   #booking{grid-template-columns:minmax(0,1fr)}
   .doors{gap:12px}.door b{font-size:clamp(42px,12.5vw,84px)}[lang=en] .door b{font-size:clamp(32px,9.8vw,76px)}
 }
-@media(max-width:560px){#links{display:none}.albums,.duo{grid-template-columns:minmax(0,330px);justify-content:center}form{grid-template-columns:minmax(0,1fr)}.logo{font-size:40px}}
+@media(max-width:860px){#links{display:none}}
+@media(max-width:560px){header{gap:8px}.albums,.duo{grid-template-columns:minmax(0,330px);justify-content:center}form{grid-template-columns:minmax(0,1fr)}.logo{font-size:40px}nav{gap:11px;font-size:15px}nav .btn{padding-inline:13px}.how dl div{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
