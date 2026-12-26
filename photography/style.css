@@ -1,4 +1,4 @@
-:root{--lilac:#d9cfe6;--pale:#f3eff6;--ink:#2d1836;--deep:#2d1836;--mid:#8a74a3;color-scheme:light}
+:root{--lilac:#d9cfe6;--pale:#f3eff6;--ink:#46305c;--deep:#694d87;--mid:#9a7fb8;color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{height:100%}
@@ -7,7 +7,7 @@ h1,h2,.logo,.door b{font-family:Karantina,Impact,"Arial Narrow",sans-serif;font-
 h1{font-size:clamp(56px,8vw,112px)}h1:focus{outline:0}
 p{margin:0;max-width:46ch}a{color:inherit}img{display:block;max-width:100%}
 button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
-:focus-visible{outline:3px solid var(--mid);outline-offset:3px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 header,footer,.page,#booking{padding-inline:max(4vw,18px)}
 
 header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}
@@ -16,14 +16,14 @@ nav,#links{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px)}
 nav a{white-space:nowrap;display:inline-flex;align-items:center;min-height:44px;font-weight:500;text-decoration:none;text-underline-offset:6px;text-decoration-thickness:2px}
 nav a:hover,nav [aria-current]{text-decoration:underline}
 .btn{display:inline-flex;align-items:center;justify-content:center;background:var(--deep);color:var(--pale);border:0;border-radius:99px;padding:8px 22px;min-height:46px;font-weight:500;text-decoration:none}
-nav .btn:hover,.btn:hover{background:#4a2c58;text-decoration:none}
+nav .btn:hover,.btn:hover{background:#573d73;text-decoration:none}
 main{flex:1;display:flex;flex-direction:column}
 
 /* הכניסה: שתי דלתות */
 .doors{flex:1;display:flex;gap:clamp(12px,2.4vw,36px);padding:clamp(6px,1vw,14px) max(4vw,18px) 0;min-height:min(640px,calc(100dvh - 130px))}
 .door{position:relative;flex:1;overflow:hidden;border-radius:50vw 50vw 0 0;text-decoration:none;color:#fff;transition:flex-grow .5s cubic-bezier(.2,.7,.2,1);background:var(--deep)}
 .door img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.door::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#2d183600,#2d1836d9)}
+.door::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(#46305c00,#46305cd9)}
 .door span{position:absolute;z-index:1;inset:auto 0 clamp(20px,3.4vw,48px);text-align:center;padding-inline:12px}
 .door b{display:block;font-size:clamp(50px,7.6vw,116px)}
 @media(hover:hover) and (min-width:761px){.door:hover,.door:focus-visible{flex-grow:1.35}}
@@ -34,7 +34,7 @@ main{flex:1;display:flex;flex-direction:column}
 .albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,6vw,90px) clamp(30px,5vw,80px);margin-top:clamp(30px,4vw,60px)}
 .album{text-decoration:none;display:block}
 .stack{position:relative;aspect-ratio:3/4;margin:6% 7% 0}
-.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:clamp(6px,.7vw,10px) solid #fff;box-shadow:0 3px 14px #2d183638;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.stack img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:clamp(6px,.7vw,10px) solid #fff;box-shadow:0 3px 14px #46305c38;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .stack img:nth-child(1){transform:rotate(6deg) translate(4%,1%)}
 .stack img:nth-child(2){transform:rotate(-4deg) translate(-3%,1%)}
 .album:hover .stack img:nth-child(1),.album:focus-visible .stack img:nth-child(1){transform:rotate(11deg) translate(11%,1%)}
@@ -44,6 +44,7 @@ main{flex:1;display:flex;flex-direction:column}
 .solo{grid-template-columns:minmax(0,440px);justify-content:center}
 .duo{grid-template-columns:repeat(2,minmax(0,380px));justify-content:space-evenly}
 
+.open :focus-visible,.ctl :focus-visible,footer :focus-visible{outline-color:#fff}
 /* אלבום פתוח */
 .open{background:var(--deep);color:var(--pale);flex:1;padding-block:clamp(16px,2vw,28px) clamp(28px,3vw,44px)}
 .bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;padding-inline:max(4vw,18px)}
@@ -76,12 +77,12 @@ main{flex:1;display:flex;flex-direction:column}
 .how article{display:flex;flex-direction:column;align-items:start}
 .how h3{font:700 clamp(36px,3.6vw,52px)/.95 Karantina,Impact,sans-serif;margin:0 0 10px}
 .how dl{margin:0 0 26px;width:100%;flex:1}
-.how dl div{display:grid;grid-template-columns:8.5em 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid #2d18363d}
+.how dl div{display:grid;grid-template-columns:8.5em 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid #46305c3d}
 .how dt{font-weight:500}.how dd{margin:0}
 .how .big{align-items:center}.how .big dd{font:700 34px/1 Karantina,Impact,sans-serif}
 
 /* מסך מלא */
-#full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1b0e21;color:var(--pale)}
+#full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#35234a;color:var(--pale)}
 #full[open]{display:flex;flex-direction:column}
 #slides{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #slides:focus{outline:0}
@@ -97,12 +98,12 @@ form{background:var(--pale);padding:clamp(20px,3vw,42px);display:grid;grid-templ
 form label,legend{font-weight:500}form>label:first-child,fieldset,.wide{grid-column:1/-1}
 [dir=rtl] form>label:first-child{padding-left:min(50px,8vw)}
 input:not([type=radio]),textarea{display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 2px;background:none;border:0;border-bottom:2px solid var(--ink);border-radius:0;font-weight:400;resize:vertical}
-::placeholder{color:#6f5c80;opacity:1}
+::placeholder{color:#65507a;opacity:1}
 fieldset{border:0;margin:0;padding:0}legend{padding:0;margin-bottom:8px}
 #kinds{display:flex;flex-wrap:wrap;gap:8px}
 #kinds label{position:relative;display:flex;align-items:center;min-height:46px;padding:6px 18px;border:2px solid var(--ink);border-radius:99px}
 #kinds input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-#kinds label:has(:checked){background:var(--deep);color:var(--pale)}#kinds label:has(:focus-visible){outline:3px solid var(--mid);outline-offset:3px}
+#kinds label:has(:checked){background:var(--deep);color:var(--pale)}#kinds label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:3px}
 form .btn{min-height:54px;font-size:18px}#status:empty{display:none}#status{margin:0!important}
 
 footer{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--deep);color:var(--pale);padding-block:10px;font-size:15px}
