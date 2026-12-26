@@ -29,36 +29,63 @@
   // סרטונים מתנגנים בלי קול, ורק כשהם על המסך
   const watch = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }, { threshold: .5 });
   const media = (p, controls) => {
-    if (!isVideo(p[0])) return el('img', { src: p[0], alt: alt(p), decoding: 'async' });
+    if (!isVideo(p[0])) return el('img', { src: p[0], alt: alt(p), loading: controls ? 'eager' : 'lazy' });
     const v = el('video', { src: p[0], poster: poster(p[0]), muted: true, loop: true, playsInline: true, preload: 'metadata', controls, ariaLabel: alt(p) });
     if (!calm) watch.observe(v);
     return v;
   };
 
-  /* גלילה לצדדים, לאלבום ולמסך המלא */
-  const scroller = (box, prev, next, keys = box) => {
-    const sync = () => { const x = Math.abs(box.scrollLeft), max = box.scrollWidth - box.clientWidth; prev.disabled = x < 4; next.disabled = x > max - 4; };
-    const go = d => box.scrollBy({ left: d * (t.dir === 'rtl' ? -1 : 1) * ((box.firstChild?.offsetWidth || 0) + (parseFloat(getComputedStyle(box).columnGap) || 0)), behavior: calm ? 'auto' : 'smooth' });
-    prev.onclick = () => go(-1); next.onclick = () => go(1); box.onscroll = sync;
-    keys.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(t.dir === 'rtl' ? -d : d); } };
-    new ResizeObserver(sync).observe(box);
-    return sync;
+  /* מסך מלא: גוללים למטה מתמונה לתמונה */
+  const at = () => Math.round(slides.scrollTop / slides.clientHeight);
+  const sync = () => { $('full-prev').disabled = at() < 1; $('full-next').disabled = at() >= slides.children.length - 1; };
+  const go = d => slides.scrollTo({ top: (at() + d) * slides.clientHeight, behavior: calm ? 'auto' : 'smooth' });
+  $('full-prev').onclick = () => go(-1); $('full-next').onclick = () => go(1); slides.onscroll = sync;
+  full.onkeydown = e => {
+    const fwd = t.dir === 'rtl' ? 'ArrowLeft' : 'ArrowRight', d = { ArrowDown: 1, ArrowUp: -1, [fwd]: 1 }[e.key] ?? (/^Arrow/.test(e.key) ? -1 : 0);
+    if (d) { e.preventDefault(); go(d); }
   };
-  const syncFull = scroller(slides, $('full-prev'), $('full-next'), full);
   const enlarge = (photos, i) => {
     slides.replaceChildren(...photos.map(p => media(p, true)));
-    full.showModal(); slides.scrollLeft = (t.dir === 'rtl' ? -1 : 1) * i * slides.clientWidth; syncFull(); slides.focus();
+    full.showModal(); slides.scrollTop = i * slides.clientHeight; sync(); slides.focus();
+  };
+
+  // קיר תמונות: כל תמונה נכנסת לטור הקצר ביותר. מספר הטורים נקבע ב-style.css
+  const wall = (photos, cls) => {
+    const box = el('div', { className: 'wall ' + cls });
+    const items = photos.map((p, i) => el('button', { type: 'button', ariaLabel: t.enlarge + alt(p), onclick: () => enlarge(photos, i) }, media(p, false)));
+    let n = 0;
+    new ResizeObserver(() => {
+      const want = +getComputedStyle(box).getPropertyValue('--cols');
+      if (!want || want === n) return;
+      n = want;
+      const cols = Array.from({ length: n }, () => ({ h: 0, box: el('div') }));
+      items.forEach((b, i) => {
+        const c = cols.reduce((a, x) => x.h < a.h - .01 ? x : a); c.box.append(b); c.h += isVideo(photos[i][0]) ? 16 / 9 : 1.5;
+        const v = b.querySelector('video'); if (v && !calm) { watch.unobserve(v); watch.observe(v); }
+      });
+      box.replaceChildren(...cols.map(c => c.box));
+    }).observe(box);
+    return box;
   };
   $('full-close').onclick = () => full.close();
   full.onclose = () => slides.replaceChildren();
 
-  const home = () => el('div', { className: 'home' }, el('h1', { className: 'lead', tabIndex: -1 }, S.lead[L]),
-    el('div', { className: 'doors' }, ...S.doors.map(d => {
-      const im = el('img', { src: d.cover, alt: '' }); im.style.objectPosition = d.focus || '';
-      return el('a', { className: 'door', href: to(d.id) }, im, el('span', {}, el('b', {}, d.name[L])));
-    })),
+  // קיר אחד מכל האלבומים, מעורבב כך ששתי הקטגוריות מתחלפות לאורך כל הדף
+  const mixed = () => S.doors.flatMap(d => {
+    // תמונה מכל אלבום בתורו, כדי שתמונות מאותו יום לא יישבו צמוד
+    const lists = S.albums.filter(a => a.door === d.id).map(a => a.photos), out = [];
+    for (let i = 0; lists.some(l => l[i]); i++) for (const l of lists) if (l[i]) out.push(l[i]);
+    return out.map((p, i) => ({ p, at: (i + .5) / out.length }));
+  }).sort((a, b) => a.at - b.at).map(x => x.p);
+
+  const home = () => {
+    const all = mixed();
+    return el('div', { className: 'home' }, el('h1', { className: 'lead', tabIndex: -1 }, S.lead[L]),
+      el('div', { className: 'pick' }, ...S.doors.map(d => el('a', { href: to(d.id) }, d.name[L]))),
+      wall(all, 'all'),
     el('div', { className: 'hello' }, el('p', { className: 'say' }, S.about.quote[L]),
       el('div', {}, el('a', { className: 'btn', href: to('book') }, t.cta), el('a', { className: 'back', href: to('about') }, S.about.title[L]))));
+  };
 
   const count = a => {
     const v = a.photos.filter(p => isVideo(p[0])).length, n = a.photos.length - v;
@@ -76,15 +103,9 @@
   const album = a => {
     const door = S.doors.find(d => d.id === a.door), mates = S.albums.filter(x => x.door === a.door);
     const next = mates[(mates.indexOf(a) + 1) % mates.length];
-    const prev = el('button', { type: 'button' }, t.prev), fwd = el('button', { type: 'button' }, t.next);
-    const reel = el('div', { className: 'reel', tabIndex: 0, role: 'region', ariaLabel: a.name[L] }, ...a.photos.map((p, i) =>
-      el('button', { type: 'button', ariaLabel: t.enlarge + alt(p), onclick: () => enlarge(a.photos, i) }, media(p, false))));
-    const sync = scroller(reel, prev, fwd);
-    for (const im of reel.querySelectorAll('img')) im.onload = sync;
     return el('section', { className: 'open' },
-      el('div', { className: 'bar' }, el('div', {}, el('a', { className: 'back', href: to(door.id) }, t.back(door.name[L])), head(a.name[L])),
-        el('div', { className: 'arrows' }, prev, fwd)),
-      reel,
+      el('div', { className: 'bar' }, el('a', { className: 'back', href: to(door.id) }, t.back(door.name[L])), head(a.name[L])),
+      wall(a.photos, a.photos.length < 5 ? 'few' : ''),
       el('div', { className: 'end' }, el('a', { className: 'btn', href: to('book'), onclick: pick(S.doors.indexOf(door)) }, t.like),
         next !== a ? el('a', { className: 'back', href: to(next.id) }, t.nextAlbum(next.name[L])) : ''));
   };

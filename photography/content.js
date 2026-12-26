@@ -6,10 +6,10 @@ window.SITE = {
   // המשפט בראש דף הבית
   lead: { he: "מלונות, מקומות ונשים, מנקודת המבט שלי", en: "Hotels, places and women, from my point of view" },
 
-  // שתי הדלתות בכניסה. cover = תמונת הדלת
+  // שתי הקטגוריות. דף הבית מציג את כל התמונות מכל האלבומים יחד.
   doors: [
-    { id: "portraits", name: { he: "פורטרטים", en: "Portraits" }, cover: "photos/jewel-mirror.jpg", focus: "14% 32%" },
-    { id: "stay",  name: { he: "מלונות ואירוח", en: "Hotels & hospitality" }, cover: "photos/stay-pool.jpg",   focus: "50% 48%" }
+    { id: "portraits", name: { he: "פורטרטים", en: "Portraits" } },
+    { id: "stay",  name: { he: "מלונות ואירוח", en: "Hotels & hospitality" } }
   ],
 
   // אלבום לכל יום צילום. כל שורה: [קובץ, תיאור בעברית, תיאור באנגלית].
