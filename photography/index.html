@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-film="noon">
+<head>
+<meta charset="utf-8">
+<title>Dushy Photography</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="צילום זוגות ואנשים, צימרים ומלונות ותוכן לעסקים. תיק עבודות ותיאום יום צילום.">
+<meta name="theme-color" content="#ffcf33">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Rubik:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="roll" viewBox="0 0 200 300">
+    <rect x="72" y="0" width="56" height="34" rx="6" fill="#26221f"/><rect x="72" y="0" width="18" height="34" rx="6" fill="#58514b"/>
+    <rect x="16" y="28" width="168" height="26" rx="8" fill="#b9b4ab"/><rect x="16" y="28" width="168" height="9" rx="4" fill="#efece6"/>
+    <path d="M24 54H176V262H24Z" fill="var(--c1)"/><path d="M24 150H176V262H24Z" fill="var(--c2)"/>
+    <path d="M24 138L176 108V150L24 180Z" fill="var(--c3)"/>
+    <path d="M24 54H48V262H24Z" fill="#fff" opacity=".28"/><path d="M140 54H176V262H140Z" fill="#000" opacity=".2"/>
+    <text x="100" y="98" text-anchor="middle" font-family="Karantina,Impact,sans-serif" font-weight="700" font-size="50" fill="var(--c4)">DUSHY</text>
+    <text x="100" y="238" text-anchor="middle" font-family="Karantina,Impact,sans-serif" font-weight="700" font-size="68" fill="var(--c5)">400</text>
+    <rect x="16" y="258" width="168" height="28" rx="8" fill="#b9b4ab"/><rect x="16" y="258" width="168" height="9" rx="4" fill="#efece6"/>
+  </symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#home" dir="ltr">DUSHY</a>
+  <nav aria-label="ניווט ראשי"><a href="#work">עבודות</a><a href="#presets">פריסטים</a><a class="btn" href="#book">תיאום צילום</a></nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="intro">
+    <h1>צילום זוגות, צימרים ועסקים</h1>
+    <div>
+      <p id="film-help">בחרו גליל פילם, וכל האתר יתפתח בצבעים שלו.</p>
+      <div class="rolls" role="group" aria-labelledby="film-help"></div>
+    </div>
+  </div>
+  <div class="reel" aria-hidden="true">
+    <svg class="can"><use href="#roll"/></svg>
+    <div class="strip" id="strip"></div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="head"><h2>גיליון מגעים</h2><div class="chips" id="chips" role="group" aria-label="סימון לפי תחום"></div></div>
+  <div class="sheet" id="sheet"></div>
+  <p class="note" id="temp" hidden>האיורים כאן זמניים, עד שיעלו התמונות.</p>
+</section>
+
+<section class="presets" id="presets">
+  <div class="cmp ph" id="cmp">
+    <img class="raw" alt="לפני הפריסט"><div class="after"><img alt="אחרי הפריסט"></div>
+    <span class="tag b">לפני</span><span class="tag a">אחרי</span>
+    <input type="range" id="split" min="0" max="100" value="50" aria-label="השוואה בין לפני לאחרי">
+  </div>
+  <div class="shop">
+    <h2>הפריסטים לליטרום</h2>
+    <p>גררו את הקו כדי לראות את ההבדל. ההדגמה כאן מקורבת, והפריסט עצמו מדויק יותר.</p>
+    <ul id="shop"></ul>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <div>
+    <h2>מתאמים יום צילום</h2>
+    <p>ממלאים את מעטפת המעבדה, ונפתחת שיחה עם כל הפרטים. התאריך נסגר סופית רק אחרי שמדברים.</p>
+    <svg class="can" aria-hidden="true"><use href="#roll"/></svg>
+  </div>
+  <form class="env" id="form">
+    <div class="flap"><b dir="ltr">DUSHY PHOTO LAB</b><span>מעטפת הזמנה</span></div>
+    <label for="f-name">שם<input id="f-name" name="name" autocomplete="name" required></label>
+    <fieldset><legend>מה מצלמים?</legend><div id="kinds"></div></fieldset>
+    <div class="two">
+      <label for="f-date">תאריך רצוי<input id="f-date" name="date" type="date"></label>
+      <label for="f-place">מיקום<input id="f-place" name="place" placeholder="עיר, חוף, צימר"></label>
+    </div>
+    <label for="f-note">עוד משהו שכדאי לדעת<textarea id="f-note" name="note" rows="3"></textarea></label>
+    <button class="btn" id="send"></button>
+    <p id="status" role="status"></p>
+  </form>
+</section>
+</main>
+
+<footer><a class="logo" href="#home" dir="ltr">DUSHY</a><nav aria-label="קישורים"><a id="ig" target="_blank" rel="noopener">אינסטגרם</a><a id="etsy" target="_blank" rel="noopener">תבניות Canva ב-Etsy</a></nav></footer>
+
+<dialog id="box" aria-label="תמונה מוגדלת">
+  <div class="ph"><img id="big" alt=""></div>
+  <div class="bar"><button id="prev">הקודמת</button><p id="cap"></p><button id="next">הבאה</button><button id="shut">סגירה</button></div>
+</dialog>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
