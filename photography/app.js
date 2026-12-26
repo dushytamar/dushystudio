@@ -52,10 +52,13 @@
   $('full-close').onclick = () => full.close();
   full.onclose = () => slides.replaceChildren();
 
-  const home = () => el('div', { className: 'doors' }, ...S.doors.map(d => {
-    const im = el('img', { src: d.cover, alt: '' }); im.style.objectPosition = d.focus || '';
-    return el('a', { className: 'door', href: to(d.id) }, im, el('span', {}, el('b', {}, d.name[L])));
-  }));
+  const home = () => el('div', { className: 'home' }, el('h1', { className: 'lead', tabIndex: -1 }, S.lead[L]),
+    el('div', { className: 'doors' }, ...S.doors.map(d => {
+      const im = el('img', { src: d.cover, alt: '' }); im.style.objectPosition = d.focus || '';
+      return el('a', { className: 'door', href: to(d.id) }, im, el('span', {}, el('b', {}, d.name[L])));
+    })),
+    el('div', { className: 'hello' }, el('p', { className: 'say' }, S.about.quote[L]),
+      el('div', {}, el('a', { className: 'btn', href: to('book') }, t.cta), el('a', { className: 'back', href: to('about') }, S.about.title[L]))));
 
   const count = a => {
     const v = a.photos.filter(p => isVideo(p[0])).length, n = a.photos.length - v;
@@ -66,7 +69,7 @@
     return el('section', { className: 'page' }, head(d.name[L]),
       el('div', { className: 'albums' + (['', ' solo', ' duo'][list.length] || '') }, ...list.map(a =>
         el('a', { className: 'album', href: to(a.id) },
-          el('div', { className: 'stack' }, ...a.photos.slice(0, 3).reverse().map(p => el('img', { src: poster(p[0]), alt: '', decoding: 'async' }))),
+          el('img', { src: poster(a.photos[0][0]), alt: '', decoding: 'async' }),
           el('h2', {}, a.name[L]), el('p', {}, count(a))))));
   };
 

@@ -3,9 +3,12 @@ window.SITE = {
   whatsapp: "972544223743",
   instagram: "dushyphotography",
 
+  // המשפט בראש דף הבית
+  lead: { he: "מלונות, מקומות ונשים, מנקודת המבט שלי", en: "Hotels, places and women, from my point of view" },
+
   // שתי הדלתות בכניסה. cover = תמונת הדלת
   doors: [
-    { id: "women", name: { he: "נשים ואמניות", en: "Women & artists" }, cover: "photos/jewel-mirror.jpg", focus: "14% 32%" },
+    { id: "portraits", name: { he: "פורטרטים", en: "Portraits" }, cover: "photos/jewel-mirror.jpg", focus: "14% 32%" },
     { id: "stay",  name: { he: "מלונות ואירוח", en: "Hotels & hospitality" }, cover: "photos/stay-pool.jpg",   focus: "50% 48%" }
   ],
 
@@ -15,16 +18,16 @@ window.SITE = {
   // hidden: true מסתיר אלבום, למשל עד שיש אישור. מוחקים את המילים האלה כדי להציג אותו.
   // id באנגלית בלי רווחים (הוא הכתובת של האלבום), door = לאיזו דלת הוא שייך.
   albums: [
-    { id: "jewelry", door: "women", name: { he: "יום צילום תכשיטים", en: "Jewelry shoot" }, photos: [
+    { id: "jewelry", door: "portraits", name: { he: "יום צילום תכשיטים", en: "Jewelry shoot" }, photos: [
       ["photos/jewel-hands.jpg", "אישה בשמלה לבנה ושרשראות זהב, ידיים ליד הפנים", "Woman in a white dress and gold necklaces, hands near her face"],
       ["photos/jewel-mirror.jpg", "השתקפות במראה עם מסגרת עץ", "Reflection in a wood-framed mirror"],
       ["photos/jewel-portrait.jpg", "פורטרט קרוב עם שרשראות על רקע דשא", "Close portrait with necklaces against a lawn"],
       ["photos/jewel-hair.jpg", "מאחורי הקלעים: סידור שיער לפני הצילום", "Behind the scenes, hair styling before the shoot"]] },
-    { id: "vineyard", hidden: true, door: "women", name: { he: "בין הכרמים", en: "In the vineyards" }, photos: [
+    { id: "vineyard", hidden: true, door: "portraits", name: { he: "בין הכרמים", en: "In the vineyards" }, photos: [
       ["photos/nature-vines.jpg", "אישה עם צמה מול שורות של כרם", "Woman with a braid facing rows of vines"],
       ["photos/nature-smile.jpg", "חיוך בשמש בין קנים", "Smiling in the sun among reeds"],
       ["photos/nature-tree.jpg", "ישיבה על גזע עץ באור וצל", "Sitting on a tree trunk in dappled light"]] },
-    { id: "pilates", door: "women", name: { he: "סטודיו פילאטיס", en: "Pilates studio" }, photos: [
+    { id: "pilates", door: "portraits", name: { he: "סטודיו פילאטיס", en: "Pilates studio" }, photos: [
       ["photos/pilates-arms.jpg", "מתיחת ידיים מעל הראש מול וילון לבן", "Arms stretched overhead by a white curtain"],
       ["photos/pilates-bridge.jpg", "שורת מתאמנות על מיטות פילאטיס", "A row of women on Pilates reformers"],
       ["photos/pilates-lunge.jpg", "תרגיל על מכשיר בסטודיו", "Exercise on a studio reformer"]] },
@@ -66,7 +69,7 @@ window.SITE = {
 
     // איך זה עובד, לכל דלת
     how: [
-      { door: "women", rows: [
+      { door: "portraits", rows: [
         { he: ["הצילום", "כל יום צילום מותאם לך אישית, כולל האורך שלו."], en: ["The shoot", "Every shoot day is tailored to you, including how long it takes."] },
         { he: ["התמונות", "קובעות יחד כמה תמונות תקבלי, לפי הרצון והתקציב."], en: ["The photos", "We decide together how many you get, based on what you want and your budget."] },
         { he: ["מתי זה מוכן", "תוך שבוע לכל היותר, ואני משתדלת מהר יותר."], en: ["Delivery", "Within a week at most, and I try to be faster."] },
