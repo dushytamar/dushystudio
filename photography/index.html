@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="צילום נשים ואמניות, מלונות ואירוח. אלבומים מימי צילום ותיאום בוואטסאפ.">
 <meta name="theme-color" content="#d9cfe6">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dushy Photography">
+<meta property="og:description" content="Women, artists, hotels and hospitality | נשים ואמניות, מלונות ואירוח">
+<meta property="og:image" content="https://dushytamar.github.io/dushystudio/photography/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Rubik:wght@400;500;700&display=swap">
@@ -13,26 +20,30 @@
 </head>
 <body>
 <header>
-  <a class="logo" href="#home" dir="ltr">DUSHY</a>
-  <nav aria-label="ניווט ראשי"><span id="links"></span><a class="btn" href="#book">תיאום צילום</a></nav>
+  <a class="logo" id="logo" href="#home" dir="ltr">DUSHY</a>
+  <nav id="nav"><span id="links"></span><a id="lang"></a><a class="btn" id="cta" data-t="cta"></a></nav>
 </header>
 <main id="view"></main>
 <section id="booking" hidden>
   <div>
-    <h1 tabindex="-1">מתאמים יום צילום</h1>
-    <p>ממלאים כמה פרטים, ונפתחת שיחת וואטסאפ עם הודעה מוכנה. התאריך נסגר רק אחרי שמדברים.</p>
+    <h1 tabindex="-1" data-t="bookTitle"></h1>
+    <p data-t="bookText"></p>
   </div>
   <form id="form">
-    <label for="f-name">שם<input id="f-name" name="name" autocomplete="name" required></label>
-    <fieldset><legend>מה מצלמים?</legend><div id="kinds"></div></fieldset>
-    <label for="f-date">תאריך רצוי<input id="f-date" name="date" type="date"></label>
-    <label for="f-place">מיקום<input id="f-place" name="place" placeholder="עיר, סטודיו, מלון"></label>
-    <label class="wide" for="f-note">עוד משהו שכדאי לדעת<textarea id="f-note" name="note" rows="3"></textarea></label>
-    <button class="btn wide">שליחה בוואטסאפ</button>
+    <label for="f-name"><span data-t="fName"></span><input id="f-name" name="name" autocomplete="name" required></label>
+    <fieldset><legend data-t="fKind"></legend><div id="kinds"></div></fieldset>
+    <label for="f-date"><span data-t="fDate"></span><input id="f-date" name="date" type="date"></label>
+    <label for="f-place"><span data-t="fPlace"></span><input id="f-place" name="place"></label>
+    <label class="wide" for="f-note"><span data-t="fNote"></span><textarea id="f-note" name="note" rows="3"></textarea></label>
+    <button class="btn wide" data-t="fSend"></button>
     <p id="status" class="wide" role="status"></p>
   </form>
 </section>
-<footer id="foot"><span dir="ltr">Dushy Photography</span><a id="ig" target="_blank" rel="noopener">אינסטגרם</a></footer>
+<footer id="foot"><span dir="ltr">Dushy Photography</span><a id="ig" target="_blank" rel="noopener" data-t="ig"></a></footer>
+<dialog id="full">
+  <div id="slides" tabindex="0"></div>
+  <div class="ctl"><button type="button" id="full-prev" data-t="prev"></button><button type="button" id="full-close" data-t="close"></button><button type="button" id="full-next" data-t="next"></button></div>
+</dialog>
 <script src="content.js"></script>
 <script src="app.js"></script>
 </body>

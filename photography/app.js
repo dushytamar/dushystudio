@@ -1,69 +1,131 @@
 {
-  const S = window.SITE, $ = id => document.getElementById(id), view = $('view');
+  const S = window.SITE, $ = id => document.getElementById(id), view = $('view'), full = $('full'), slides = $('slides');
+  const T = {
+    he: { dir: 'rtl', other: 'English', otherLang: 'en', cta: 'תיאום צילום', nav: 'ניווט ראשי', prev: 'הקודמת', next: 'הבאה', close: 'סגירה', ig: 'אינסטגרם',
+      photos: n => n === 1 ? 'תמונה אחת' : n + ' תמונות', videos: n => n === 1 ? 'סרטון אחד' : n + ' סרטונים',
+      back: d => 'חזרה ל' + d, nextAlbum: a => 'לאלבום הבא: ' + a, like: 'לתאם יום צילום כזה', enlarge: 'הגדלה: ',
+      bookTitle: 'מתאמים יום צילום', bookText: 'ממלאים כמה פרטים, ונפתחת שיחת וואטסאפ עם הודעה מוכנה. התאריך נסגר רק אחרי שמדברים.',
+      fName: 'שם', fKind: 'מה מצלמים?', fDate: 'תאריך רצוי', fPlace: 'מיקום', placeHint: 'עיר, סטודיו, מלון', fNote: 'עוד משהו שכדאי לדעת', fSend: 'שליחה בוואטסאפ', otherKind: 'משהו אחר',
+      hi: 'היי, אשמח לתאם יום צילום.', mName: 'שם', mKind: 'סוג צילום', mDate: 'תאריך רצוי', mPlace: 'מיקום', mNote: 'פרטים',
+      opened: 'השיחה נפתחת בחלון חדש. לא נפתחה? ', open: 'פתיחת וואטסאפ' },
+    en: { dir: 'ltr', other: 'עברית', otherLang: 'he', cta: 'Book a shoot', nav: 'Main', prev: 'Previous', next: 'Next', close: 'Close', ig: 'Instagram',
+      photos: n => n + (n === 1 ? ' photo' : ' photos'), videos: n => n + (n === 1 ? ' video' : ' videos'),
+      back: d => 'Back to ' + d, nextAlbum: a => 'Next album: ' + a, like: 'Book a shoot like this', enlarge: 'Enlarge: ',
+      bookTitle: 'Book a shoot day', bookText: 'Fill in a few details and a WhatsApp chat opens with your message ready. The date is set only after we talk.',
+      fName: 'Name', fKind: 'What are we shooting?', fDate: 'Preferred date', fPlace: 'Location', placeHint: 'City, studio, hotel', fNote: 'Anything else worth knowing', fSend: 'Send on WhatsApp', otherKind: 'Something else',
+      hi: 'Hi, I would like to book a shoot day.', mName: 'Name', mKind: 'Type of shoot', mDate: 'Preferred date', mPlace: 'Location', mNote: 'Details',
+      opened: 'The chat opens in a new window. Nothing opened? ', open: 'Open WhatsApp' }
+  };
+  let L = 'he', t = T.he;
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
-  const count = n => n === 1 ? 'תמונה אחת' : n + ' תמונות';
   const head = text => el('h1', { tabIndex: -1 }, text);
-  const pic = ([src, alt], decorative) => el('img', { src, alt: decorative ? '' : alt, decoding: 'async' });
+  // כתובות: #zimmer בעברית, ‎#en-zimmer באנגלית
+  const to = (id, lang = L) => '#' + (lang === 'en' ? (id === 'home' ? 'en' : 'en-' + id) : id);
+  const isVideo = src => src.endsWith('.mp4'), poster = src => src.replace(/\.mp4$/, '.jpg');
+  const alt = p => (L === 'en' && p[2]) || p[1];
+
+  // סרטונים מתנגנים בלי קול, ורק כשהם על המסך
+  const watch = new IntersectionObserver(es => { for (const e of es) e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }, { threshold: .5 });
+  const media = (p, controls) => {
+    if (!isVideo(p[0])) return el('img', { src: p[0], alt: alt(p), decoding: 'async' });
+    const v = el('video', { src: p[0], poster: poster(p[0]), muted: true, loop: true, playsInline: true, preload: 'metadata', controls, ariaLabel: alt(p) });
+    if (!calm) watch.observe(v);
+    return v;
+  };
+
+  /* גלילה לצדדים, לאלבום ולמסך המלא */
+  const scroller = (box, prev, next, keys = box) => {
+    const sync = () => { const x = Math.abs(box.scrollLeft), max = box.scrollWidth - box.clientWidth; prev.disabled = x < 4; next.disabled = x > max - 4; };
+    const go = d => box.scrollBy({ left: d * (t.dir === 'rtl' ? -1 : 1) * ((box.firstChild?.offsetWidth || 0) + (parseFloat(getComputedStyle(box).columnGap) || 0)), behavior: calm ? 'auto' : 'smooth' });
+    prev.onclick = () => go(-1); next.onclick = () => go(1); box.onscroll = sync;
+    keys.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(t.dir === 'rtl' ? -d : d); } };
+    new ResizeObserver(sync).observe(box);
+    return sync;
+  };
+  const syncFull = scroller(slides, $('full-prev'), $('full-next'), full);
+  const enlarge = (photos, i) => {
+    slides.replaceChildren(...photos.map(p => media(p, true)));
+    full.showModal(); slides.scrollLeft = (t.dir === 'rtl' ? -1 : 1) * i * slides.clientWidth; syncFull(); slides.focus();
+  };
+  $('full-close').onclick = () => full.close();
+  full.onclose = () => slides.replaceChildren();
 
   const home = () => el('div', { className: 'doors' }, ...S.doors.map(d => {
     const im = el('img', { src: d.cover, alt: '' }); im.style.objectPosition = d.focus || '';
-    return el('a', { className: 'door', href: '#' + d.id }, im, el('span', {}, el('b', {}, d.name)));
+    return el('a', { className: 'door', href: to(d.id) }, im, el('span', {}, el('b', {}, d.name[L])));
   }));
 
+  const count = a => {
+    const v = a.photos.filter(p => isVideo(p[0])).length, n = a.photos.length - v;
+    return [n && t.photos(n), v && t.videos(v)].filter(Boolean).join(', ');
+  };
   const albumList = d => {
     const list = S.albums.filter(a => a.door === d.id);
-    return el('section', { className: 'page' }, head(d.name),
-      el('div', { className: 'albums' + (list.length === 1 ? ' solo' : '') }, ...list.map(a =>
-        el('a', { className: 'album', href: '#' + a.id },
-          el('div', { className: 'stack' }, ...a.photos.slice(0, 3).reverse().map(p => pic(p, true))),
-          el('h2', {}, a.name), el('p', {}, count(a.photos.length))))));
+    return el('section', { className: 'page' }, head(d.name[L]),
+      el('div', { className: 'albums' + (['', ' solo', ' duo'][list.length] || '') }, ...list.map(a =>
+        el('a', { className: 'album', href: to(a.id) },
+          el('div', { className: 'stack' }, ...a.photos.slice(0, 3).reverse().map(p => el('img', { src: poster(p[0]), alt: '', decoding: 'async' }))),
+          el('h2', {}, a.name[L]), el('p', {}, count(a))))));
   };
 
   const album = a => {
     const door = S.doors.find(d => d.id === a.door), mates = S.albums.filter(x => x.door === a.door);
     const next = mates[(mates.indexOf(a) + 1) % mates.length];
-    const reel = el('div', { className: 'reel', tabIndex: 0, role: 'region', ariaLabel: a.name }, ...a.photos.map(p => pic(p)));
-    // בעברית הגלילה מתחילה מימין, ולכן "הבאה" זזה שמאלה
-    const go = dir => reel.scrollBy({ left: -dir * (reel.firstChild.offsetWidth + 16), behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' });
-    const prev = el('button', { type: 'button', onclick: () => go(-1) }, 'הקודמת'), fwd = el('button', { type: 'button', onclick: () => go(1) }, 'הבאה');
-    const sync = () => { const x = Math.abs(reel.scrollLeft), max = reel.scrollWidth - reel.clientWidth; prev.disabled = x < 4; fwd.disabled = x > max - 4; };
-    reel.onscroll = sync; new ResizeObserver(sync).observe(reel);
-    for (const im of reel.children) im.onload = sync;
-    reel.onkeydown = e => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (d) { e.preventDefault(); go(d); } };
+    const prev = el('button', { type: 'button' }, t.prev), fwd = el('button', { type: 'button' }, t.next);
+    const reel = el('div', { className: 'reel', tabIndex: 0, role: 'region', ariaLabel: a.name[L] }, ...a.photos.map((p, i) =>
+      el('button', { type: 'button', ariaLabel: t.enlarge + alt(p), onclick: () => enlarge(a.photos, i) }, media(p, false))));
+    const sync = scroller(reel, prev, fwd);
+    for (const im of reel.querySelectorAll('img')) im.onload = sync;
     return el('section', { className: 'open' },
-      el('div', { className: 'bar' }, el('div', {}, el('a', { className: 'back', href: '#' + door.id }, 'חזרה ל' + door.name), head(a.name)),
+      el('div', { className: 'bar' }, el('div', {}, el('a', { className: 'back', href: to(door.id) }, t.back(door.name[L])), head(a.name[L])),
         el('div', { className: 'arrows' }, prev, fwd)),
       reel,
-      el('div', { className: 'end' }, el('a', { className: 'btn', href: '#book', onclick: () => pick(door.name) }, 'לתאם יום צילום כזה'),
-        next !== a ? el('a', { className: 'back', href: '#' + next.id }, 'לאלבום הבא: ' + next.name) : ''));
+      el('div', { className: 'end' }, el('a', { className: 'btn', href: to('book'), onclick: () => { $('kind-' + S.doors.indexOf(door)).checked = true; } }, t.like),
+        next !== a ? el('a', { className: 'back', href: to(next.id) }, t.nextAlbum(next.name[L])) : ''));
   };
 
-  $('links').append(...S.doors.map(d => el('a', { href: '#' + d.id }, d.name)));
+  /* שפה: עוברים רק על הטקסטים, כך שמה שהוקלד בטופס נשאר */
+  const kindNames = () => [...S.doors.map(d => d.name[L]), t.otherKind];
+  $('kinds').append(...kindNames().map((n, i) => el('label', {}, el('input', { type: 'radio', name: 'kind', value: String(i), id: 'kind-' + i, required: true }), el('span'))));
+  const setLang = lang => {
+    L = lang; t = T[L];
+    document.documentElement.lang = L; document.documentElement.dir = t.dir;
+    for (const n of document.querySelectorAll('[data-t]')) n.textContent = t[n.dataset.t];
+    kindNames().forEach((n, i) => { $('kind-' + i).nextElementSibling.textContent = n; });
+    $('f-place').placeholder = t.placeHint; $('nav').ariaLabel = t.nav; $('status').replaceChildren();
+    $('logo').href = to('home'); $('cta').href = to('book');
+    $('links').replaceChildren(...S.doors.map(d => el('a', { href: to(d.id) }, d.name[L])));
+  };
+
   const show = first => {
-    const id = location.hash.slice(1), door = S.doors.find(d => d.id === id), alb = S.albums.find(a => a.id === id), book = id === 'book';
+    const h = location.hash.slice(1), en = h ? /^en(-|$)/.test(h) : !/^(he|iw)/i.test(navigator.language);
+    const id = h.replace(/^en(-|$)/, '') || 'home';
+    if (full.open) full.close();
+    watch.disconnect();
+    setLang(en ? 'en' : 'he');
+    const door = S.doors.find(d => d.id === id), alb = S.albums.find(a => a.id === id), book = id === 'book';
     $('booking').hidden = !book; view.hidden = book;
     view.replaceChildren(book ? '' : door ? albumList(door) : alb ? album(alb) : home());
-    const name = book ? 'תיאום צילום' : (door || alb || {}).name;
+    const name = book ? t.cta : (door || alb || {}).name?.[L];
     document.title = (name ? name + ' | ' : '') + 'Dushy Photography';
-    for (const l of $('links').children) l.ariaCurrent = l.hash.slice(1) === (alb ? alb.door : id) ? 'page' : null;
+    for (const l of $('links').children) l.ariaCurrent = l.hash === to(alb ? alb.door : id) ? 'page' : null;
+    Object.assign($('lang'), { href: to(door || alb || book ? id : 'home', t.otherLang), lang: t.otherLang, textContent: t.other });
     scrollTo(0, 0);
     if (!first) (book ? $('booking') : view).querySelector('h1')?.focus({ preventScroll: true });
   };
 
   /* תיאום */
-  $('kinds').append(...[...S.doors.map(d => d.name), 'משהו אחר'].map((n, i) =>
-    el('label', {}, el('input', { type: 'radio', name: 'kind', value: n, id: 'kind-' + i, required: true }), n)));
-  const pick = name => { for (const r of $('form').elements.kind) r.checked = r.value === name; };
   const pad = n => String(n).padStart(2, '0'), now = new Date();
   $('f-date').min = `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
   $('form').onsubmit = e => {
     e.preventDefault();
-    const d = Object.fromEntries(new FormData(e.target)), t = k => (d[k] || '').trim();
-    const msg = ['היי, אשמח לתאם יום צילום.', 'שם: ' + t('name'), 'סוג צילום: ' + t('kind'),
-      t('date') && 'תאריך רצוי: ' + t('date').split('-').reverse().join('.'), t('place') && 'מיקום: ' + t('place'), t('note') && 'פרטים: ' + t('note')].filter(Boolean).join('\n');
+    const d = Object.fromEntries(new FormData(e.target)), v = k => (d[k] || '').trim();
+    const msg = [t.hi, `${t.mName}: ${v('name')}`, `${t.mKind}: ${kindNames()[d.kind]}`,
+      v('date') && `${t.mDate}: ${v('date').split('-').reverse().join('.')}`, v('place') && `${t.mPlace}: ${v('place')}`, v('note') && `${t.mNote}: ${v('note')}`].filter(Boolean).join('\n');
     const url = `https://wa.me/${S.whatsapp}?text=${encodeURIComponent(msg)}`;
     window.open(url, '_blank', 'noopener');
-    $('status').replaceChildren('השיחה נפתחת בחלון חדש. לא נפתחה? ', el('a', { href: url, target: '_blank', rel: 'noopener' }, 'פתיחת וואטסאפ'));
+    $('status').replaceChildren(t.opened, el('a', { href: url, target: '_blank', rel: 'noopener' }, t.open));
   };
   $('ig').href = `https://www.instagram.com/${S.instagram}/`;
   addEventListener('hashchange', () => show());
