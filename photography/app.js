@@ -1,5 +1,5 @@
 {
-  const S = window.SITE, $ = id => document.getElementById(id), view = $('view'), full = $('full'), slides = $('slides');
+  const S = { ...window.SITE, albums: window.SITE.albums.filter(a => !a.hidden) }, $ = id => document.getElementById(id), view = $('view'), full = $('full'), slides = $('slides');
   const T = {
     he: { dir: 'rtl', other: 'English', otherLang: 'en', cta: 'תיאום צילום', nav: 'ניווט ראשי', about: 'עליי', how: 'איך זה עובד', whereTitle: 'איפה אני', prev: 'הקודמת', next: 'הבאה', close: 'סגירה', ig: 'אינסטגרם',
       photos: n => n === 1 ? 'תמונה אחת' : n + ' תמונות', videos: n => n === 1 ? 'סרטון אחד' : n + ' סרטונים',

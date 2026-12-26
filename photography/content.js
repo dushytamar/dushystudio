@@ -12,6 +12,7 @@ window.SITE = {
   // אלבום לכל יום צילום. כל שורה: [קובץ, תיאור בעברית, תיאור באנגלית].
   // סרטון: קובץ mp4, ולידו תמונת jpg באותו שם שמופיעה עד שהוא נטען.
   // התמונה הראשונה היא תמונת השער.
+  // hidden: true מסתיר אלבום, למשל עד שיש אישור. מוחקים את המילים האלה כדי להציג אותו.
   // id באנגלית בלי רווחים (הוא הכתובת של האלבום), door = לאיזו דלת הוא שייך.
   albums: [
     { id: "jewelry", door: "women", name: { he: "יום צילום תכשיטים", en: "Jewelry shoot" }, photos: [
@@ -19,7 +20,7 @@ window.SITE = {
       ["photos/jewel-mirror.jpg", "השתקפות במראה עם מסגרת עץ", "Reflection in a wood-framed mirror"],
       ["photos/jewel-portrait.jpg", "פורטרט קרוב עם שרשראות על רקע דשא", "Close portrait with necklaces against a lawn"],
       ["photos/jewel-hair.jpg", "מאחורי הקלעים: סידור שיער לפני הצילום", "Behind the scenes, hair styling before the shoot"]] },
-    { id: "vineyard", door: "women", name: { he: "בין הכרמים", en: "In the vineyards" }, photos: [
+    { id: "vineyard", hidden: true, door: "women", name: { he: "בין הכרמים", en: "In the vineyards" }, photos: [
       ["photos/nature-vines.jpg", "אישה עם צמה מול שורות של כרם", "Woman with a braid facing rows of vines"],
       ["photos/nature-smile.jpg", "חיוך בשמש בין קנים", "Smiling in the sun among reeds"],
       ["photos/nature-tree.jpg", "ישיבה על גזע עץ באור וצל", "Sitting on a tree trunk in dappled light"]] },
